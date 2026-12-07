@@ -468,8 +468,8 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
     <div class="sr-grid sr-wide">
       <div class="sr-card"><h3>Admissions funnel, SY 2026-27 (Exhibit D)</h3><p class="sr-sub">Hover a stage to see how many students were lost. Staff estimate a third of inquiries were never logged.</p><div class="sr-chart" data-draw="ch_funnel" data-source="funnel_stats">—</div><p class="sr-src"><b>Data from</b><span>Case booklet Exhibit D · later: ISEPS inquiry log (a new data store, see Data sources)</span></p></div>
       <div class="sr-card"><h3>Waiting time during enrollment (Exhibit B)</h3><p class="sr-sub">Average hours per campus in June 2026.</p><div class="sr-chart" data-draw="ch_wait" data-source="campuses">—</div><p class="sr-src"><b>Data from</b><span>Case booklet Exhibit B (survey, not a system record)</span></p></div>
-      <div class="sr-card"><h3>Parent concerns (Exhibit C)</h3><p class="sr-sub">Share of 540 surveyed parents.</p><div class="sr-chart" data-draw="ch_survey" data-source="survey">—</div><p class="sr-src"><b>Data from</b><span>Case booklet Exhibit C (parent survey, not a system record)</span></p></div>
-      <div class="sr-card"><h3>Does the sample represent the campuses?</h3><p class="sr-sub">Learners in the Data Room as a share of each campus’s students (Table 1).</p><div class="sr-chart" data-draw="ch_coverage" data-source="coverage">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File against campus totals in D6</span></p></div>
+      <div class="sr-card"><h3>Parent concerns (Exhibit C)</h3><p class="sr-sub">Share of 540 surveyed parents naming each concern. Parents could name more than one, so the shares do not add up to 100%.</p><div class="sr-chart" data-draw="ch_survey" data-source="survey">—</div><p class="sr-src"><b>Data from</b><span>Case booklet Exhibit C (parent survey, not a system record)</span></p></div>
+      <div class="sr-card"><h3>Does the sample represent the campuses?</h3><p class="sr-sub">Each campus’s share of all 5,360 students (Table 1) against its share of the Data Room sample. Flat lines mean the sample has the same campus mix as the school; every campus is sampled at about 9.3%.</p><div class="sr-chart" data-draw="ch_coverage" data-source="coverage">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File against campus totals in D6</span></p></div>
     </div>
   </section>
 
@@ -1305,8 +1305,84 @@ window.SR = (() => {
       .on('mouseleave', () => { tip.style.display = 'none'; })
       .on('click', (event, p) => opts.onClick && opts.onClick(p));
   }
+
+  // Lollipop (dot) chart: one value per row on a 0-max scale. opts: rows, label(r), value(r), fmt, max, color, tip(r), aria
+  function lollipop(el, opts) {
+    const W = Math.max(260, el.clientWidth || 320), rows = opts.rows, rh = 34;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria);
+    const meas = svg.append('g'); const labW = d3.max(rows, (r) => meas.append('text').text(opts.label(r)).node().getComputedTextLength()) || 60; meas.remove();
+    const left = Math.min(labW + 16, W * 0.52), right = 46, top = 22, H = top + rows.length * rh + 4;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const x = d3.scaleLinear().domain([0, opts.max || d3.max(rows, opts.value)]).range([left, W - right]);
+    const xt = x.ticks(5);
+    svg.append('g').selectAll('line').data(xt).join('line').attr('x1', x).attr('x2', x).attr('y1', top - 6).attr('y2', H - 2).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', 10).attr('text-anchor', 'middle').text(opts.fmt);
+    const tip = tipBox(el);
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (r, i) => `translate(0,${top + i * rh + rh / 2})`);
+    g.append('text').attr('x', left - 12).attr('dy', '0.35em').attr('text-anchor', 'end').text(opts.label).each(function () { trunc(this, left - 16); });
+    g.append('line').attr('x1', x(0)).attr('x2', (r) => x(opts.value(r))).style('stroke', opts.color).style('stroke-width', 2.5);
+    g.append('circle').attr('cx', (r) => x(opts.value(r))).attr('r', 7.5).style('fill', opts.color).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+    g.append('text').attr('class', 'sr-val').attr('x', (r) => x(opts.value(r)) + 13).attr('dy', '0.35em').text((r) => opts.fmt(opts.value(r)));
+    g.append('rect').attr('x', 0).attr('y', -rh / 2).attr('width', W).attr('height', rh).style('fill', 'transparent')
+      .on('mousemove', (event, r) => { const [t, lines] = opts.tip(r); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  // Slope chart: each row's value in two columns joined by a line. opts: rows, label(r), a(r), b(r), aLabel, bLabel, fmt, color(r,i), tip(r), aria, h
+  function slope(el, opts) {
+    const W = Math.max(280, el.clientWidth || 320), H = opts.h || 260, rows = opts.rows;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria).attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const all = rows.flatMap((r) => [opts.a(r), opts.b(r)]);
+    const y = d3.scaleLinear().domain([0, d3.max(all) * 1.08]).range([H - 14, 40]);
+    const side = Math.min(170, W * 0.36), x1 = side, x2 = W - side;
+    [[x1, opts.aLabel, 'end'], [x2, opts.bLabel, 'start']].forEach(([xx, t, anc]) => {
+      svg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', 34).attr('y2', H - 8).style('stroke', 'var(--cds-chart-axis)');
+      svg.append('text').attr('x', xx).attr('y', 14).attr('text-anchor', 'middle').style('font-weight', 600).style('fill', 'var(--color-fg)').text(t);
+    });
+    const tip = tipBox(el);
+    const g = svg.selectAll('g.s').data(rows).join('g').attr('class', 's');
+    g.append('line').attr('x1', x1).attr('x2', x2).attr('y1', (r) => y(opts.a(r))).attr('y2', (r) => y(opts.b(r))).style('stroke', (r, i) => opts.color(r, i)).style('stroke-width', 2.5);
+    g.append('circle').attr('cx', x1).attr('cy', (r) => y(opts.a(r))).attr('r', 5.5).style('fill', (r, i) => opts.color(r, i));
+    g.append('circle').attr('cx', x2).attr('cy', (r) => y(opts.b(r))).attr('r', 5.5).style('fill', (r, i) => opts.color(r, i));
+    const dodge = (acc) => { const ys = rows.map((r, i) => ({i, y: y(acc(r))})).sort((p, q) => p.y - q.y); for (let k = 1; k < ys.length; k++) if (ys[k].y - ys[k - 1].y < 17) ys[k].y = ys[k - 1].y + 17; const out = []; ys.forEach((p) => { out[p.i] = p.y; }); return out; };
+    const la = dodge(opts.a), lb = dodge(opts.b);
+    g.append('text').attr('x', x1 - 10).attr('y', (r, i) => la[i]).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => opts.label(r) + '  ' + opts.fmt(opts.a(r)));
+    g.append('text').attr('class', 'sr-val').attr('x', x2 + 10).attr('y', (r, i) => lb[i]).attr('dy', '0.35em').text((r) => opts.fmt(opts.b(r)) + '  ' + opts.label(r));
+    g.append('line').attr('x1', x1).attr('x2', x2).attr('y1', (r) => y(opts.a(r))).attr('y2', (r) => y(opts.b(r))).style('stroke', 'transparent').style('stroke-width', 16)
+      .on('mousemove', (event, r) => { const [t, lines] = opts.tip(r); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  // Funnel: centred stages whose width follows the count, joined by tapered bands. opts: rows, label(r), value(r), note(r), color, tip(r), aria
+  function funnel(el, opts) {
+    const W = Math.max(280, el.clientWidth || 320), rows = opts.rows, sh = 30, gap = 12;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria);
+    const H = rows.length * (sh + gap) - gap + 4;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const valW = 118, cx = (W - valW) / 2, w = d3.scaleLinear().domain([0, d3.max(rows, opts.value)]).range([0, W - valW - 8]);
+    const tip = tipBox(el);
+    rows.forEach((r, i) => {
+      if (i === 0) return;
+      const p = rows[i - 1], y0 = (i - 1) * (sh + gap) + sh, y1 = i * (sh + gap);
+      svg.append('path').attr('d', `M${cx - w(opts.value(p)) / 2},${y0} L${cx + w(opts.value(p)) / 2},${y0} L${cx + w(opts.value(r)) / 2},${y1} L${cx - w(opts.value(r)) / 2},${y1} Z`)
+        .style('fill', opts.color).style('fill-opacity', 0.15);
+    });
+    const g = svg.selectAll('g.st').data(rows).join('g').attr('class', 'st').attr('transform', (r, i) => `translate(0,${i * (sh + gap)})`);
+    g.append('rect').attr('x', (r) => cx - w(opts.value(r)) / 2).attr('width', (r) => Math.max(2, w(opts.value(r)))).attr('height', sh).attr('rx', 3)
+      .style('fill', opts.color).style('fill-opacity', (r, i) => 1 - i * 0.09);
+    g.append('text').attr('x', cx).attr('y', sh / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('fill', '#fff').style('font-weight', 600).style('font-size', '12px')
+      .text((r) => opts.label(r)).each(function (r) { if (this.getComputedTextLength() > w(opts.value(r)) - 10) { d3.select(this).style('fill', 'var(--color-fg)').style('stroke', '#fff').style('stroke-width', 4).style('paint-order', 'stroke').style('stroke-linejoin', 'round'); } });
+    g.append('text').attr('class', 'sr-val').attr('x', W - valW + 8).attr('y', sh / 2 - 6).attr('dy', '0.35em').text((r) => int(opts.value(r)));
+    g.append('text').attr('x', W - valW + 8).attr('y', sh / 2 + 9).attr('dy', '0.35em').style('font-size', '11px').text(opts.note);
+    g.append('rect').attr('x', 0).attr('y', -gap / 2).attr('width', W).attr('height', sh + gap).style('fill', 'transparent')
+      .on('mousemove', (event, r) => { const [t, lines] = opts.tip(r); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
   const toggle = (name, key) => { const cur = dash.params()[name]; dash.setParams({[name]: cur === key ? null : key}); };
-  return {int, peso, pesoS, pct, parse, dfmt, dshort, C, col, rows, placeholder, hbars, stackH, columns, line, pie, lineCat, hist, scatter, toggle};
+  return {int, peso, pesoS, pct, parse, dfmt, dshort, C, col, rows, placeholder, hbars, stackH, columns, line, pie, lineCat, hist, scatter, lollipop, slope, funnel, toggle};
 })();
 
 </script>
@@ -1450,12 +1526,15 @@ dash.draw('ch_discount', (el) => {
 });
 dash.draw('ch_coverage', (el) => {
   const rows = SR.rows('coverage'); if (!rows) { SR.placeholder(el, 'coverage'); return; }
-  SR.hbars(el, {rows, label: (r) => r.campus, aria: 'Data Room learners as a share of each campus’s students', fmt: SR.pct, max: 20, series: [{name: 'Share of campus students', value: (r) => r.pct, color: SR.col(0)}],
-    tip: (r) => [r.campus, [r.sample + ' learners in the Data Room', SR.int(r.population) + ' students on the campus (case Table 1)']]});
+  const P = d3.sum(rows, (r) => r.population), N = d3.sum(rows, (r) => r.sample);
+  const v = rows.map((r) => ({...r, popShare: 100 * r.population / P, sampShare: 100 * r.sample / N}));
+  SR.slope(el, {rows: v, label: (r) => r.campus, a: (r) => r.popShare, b: (r) => r.sampShare, aLabel: 'All students', bLabel: 'Data Room sample',
+    fmt: (x) => d3.format('.1f')(x) + '%', color: (r, i) => SR.col(i), h: 250, aria: 'Slope chart: each campus share of all students against its share of the Data Room sample',
+    tip: (r) => [r.campus, [SR.int(r.population) + ' students (' + SR.pct(Math.round(r.popShare * 10) / 10) + ' of all)', r.sample + ' learners in the Data Room (' + SR.pct(Math.round(r.sampShare * 10) / 10) + ' of the sample)', 'Sampling rate: ' + SR.pct(r.pct)]]});
 });
 dash.draw('ch_funnel', (el) => {
   const rows = SR.rows('funnel_stats'); if (!rows) { SR.placeholder(el, 'funnel_stats'); return; }
-  SR.hbars(el, {rows, label: (r) => r.stage, aria: 'Admissions funnel from inquiry to enrollment', fmt: SR.int, series: [{name: 'Students', value: (r) => r.students, color: SR.col(0)}],
+  SR.funnel(el, {rows, label: (r) => r.stage, value: (r) => r.students, note: (r) => SR.pct(r.of_inquiries_pct) + ' of inquiries', color: SR.col(0), aria: 'Funnel chart from inquiry to enrollment',
     tip: (r) => [r.stage, [SR.int(r.students) + ' students', SR.pct(r.of_inquiries_pct) + ' of inquiries', r.lost_from_previous ? SR.int(r.lost_from_previous) + ' lost from the stage before' : 'Starting point']]});
 });
 dash.draw('ch_wait', (el) => {
@@ -1465,8 +1544,8 @@ dash.draw('ch_wait', (el) => {
 });
 dash.draw('ch_survey', (el) => {
   const rows = SR.rows('survey'); if (!rows) { SR.placeholder(el, 'survey'); return; }
-  SR.hbars(el, {rows, label: (r) => r.concern, aria: 'Parent survey concerns', fmt: (x) => x + '%', max: 100, series: [{name: 'Parents', value: (r) => Number(r.pct), color: SR.col(0)}],
-    tip: (r) => [r.concern, [r.pct + '% of 540 parents']]});
+  SR.lollipop(el, {rows: rows.slice().sort((a, b) => Number(b.pct) - Number(a.pct)), label: (r) => r.concern, value: (r) => Number(r.pct), max: 100, fmt: (x) => x + '%', color: SR.col(0),
+    aria: 'Lollipop chart of parent survey concerns', tip: (r) => [r.concern, [r.pct + '% of 540 parents, about ' + Math.round(5.4 * Number(r.pct)) + ' parents']]});
 });
 dash.draw('ch_channel_mix', (el) => {
   const rows = SR.rows('channel_mix'); if (!rows) { SR.placeholder(el, 'channel_mix'); return; }
