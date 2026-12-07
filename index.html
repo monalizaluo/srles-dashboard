@@ -283,6 +283,12 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
 .sr .sr-grid>.sr-card{display:flex;flex-direction:column}
 .sr .sr-grid>.sr-card>.sr-src{margin-top:auto}
 .sr .sr-grid>.sr-card>.sr-chart{margin-bottom:12px}
+.sr .sr-plegend{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1;min-width:0;width:100%}
+.sr .sr-plegend li{display:grid;grid-template-columns:12px 1fr auto 52px;gap:8px;align-items:center;font-size:13px;padding:4px 6px;border-radius:2px}
+.sr .sr-plegend li.sr-hit{cursor:pointer}.sr .sr-plegend li.sr-hit:hover{background:#f3f5f7}
+.sr .sr-plegend i{width:12px;height:12px;display:inline-block}
+.sr .sr-plegend b{font-variant-numeric:tabular-nums;font-weight:600}
+.sr .sr-plegend em{font-style:normal;color:var(--color-fg-muted);text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <div class="sr sr-app">
 <aside class="sr-side" aria-label="Navigation">
@@ -396,7 +402,7 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
         <p class="sr-note-box"><span data-draw="num" data-source="target" data-field="pct" data-fmt="pct" data-row="0">—</span> of the target. The gap is <span data-draw="num" data-source="target" data-field="gap" data-fmt="int" data-row="0">—</span> students, about <span data-draw="num" data-source="target" data-field="gap_x" data-fmt="int" data-row="0">—</span> times the 70 students gained this year. The Enrollment page shows the five-year trend.</p><p class="sr-src"><b>Data from</b><span>ISEPS · D6 Enrollment & Collections Reports File (institution-wide totals)</span></p></div>
     </div>
     <div class="sr-grid">
-      <div class="sr-card"><h3>Due to date against collected, week by week</h3><p class="sr-sub">Both lines stop at the as-of date.</p><div class="sr-chart" data-draw="ch_trend" data-source="trend">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D3 Fee Assessment Records File and D4 Payment Records File</span></p></div>
+      <div class="sr-card"><h3>Collected against the collection target, week by week</h3><p class="sr-sub">The shaded area is money collected; the dashed line is what should have been collected by then. The gap between them is the shortfall.</p><div class="sr-chart" data-draw="ch_trend" data-source="trend">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D3 Fee Assessment Records File and D4 Payment Records File</span></p></div>
       <div class="sr-card"><h3>Case figures the dashboard should settle</h3><p class="sr-sub">From the case booklet, institution-wide (not the sample).</p>
         <dl class="sr-dl">
           <div><dt>Collection efficiency, start of SY</dt><dd><span data-draw="num" data-source="institution" data-field="value" data-fmt="pct" data-where="key=collection_efficiency">—</span></dd></div>
@@ -440,13 +446,13 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
       <div class="sr-card"><h3>Enrolled learners by grade group</h3><p class="sr-sub">Click a bar to filter.</p><div class="sr-chart" data-draw="ch_enr_gg" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
     </div>
     <div class="sr-grid">
-      <div class="sr-card"><h3>Enrolled learners by grade level</h3><p class="sr-sub">Responds to the filters above.</p><div class="sr-chart" data-draw="ch_enr_grade" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
-      <div class="sr-card"><h3>Cumulative enrollment, week by week</h3><p class="sr-sub">Learners enrolled by each date, current view.</p><div class="sr-chart" data-draw="ch_enr_trend" data-source="trend">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
+      <div class="sr-card"><h3>Enrolled learners by grade level</h3><p class="sr-sub">Kinder to Grade 10, left to right. Responds to the filters above.</p><div class="sr-chart" data-draw="ch_enr_grade" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
+      <div class="sr-card"><h3>Cumulative enrollment, week by week</h3><p class="sr-sub">Learners enrolled by each date in the current view. Most enrolled in June and July.</p><div class="sr-chart" data-draw="ch_enr_trend" data-source="trend">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
     </div>
     <div class="sr-grid">
-      <div class="sr-card"><h3>Student type</h3><p class="sr-sub">Click a bar to filter.</p><div class="sr-chart" data-draw="ch_enr_type" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
-      <div class="sr-card"><h3>Payment scheme chosen</h3><p class="sr-sub">Click a bar to filter.</p><div class="sr-chart" data-draw="ch_enr_scheme" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
-      <div class="sr-card"><h3>ESC status</h3><p class="sr-sub">Grades 7 to 10 only; click to filter.</p><div class="sr-chart" data-draw="ch_enr_esc" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
+      <div class="sr-card"><h3>Student type</h3><p class="sr-sub">Share of enrolled learners. Click a slice or a name to filter.</p><div class="sr-chart" data-draw="ch_enr_type" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
+      <div class="sr-card"><h3>Payment scheme chosen</h3><p class="sr-sub">Share of enrolled learners. Click a slice or a name to filter.</p><div class="sr-chart" data-draw="ch_enr_scheme" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
+      <div class="sr-card"><h3>ESC status</h3><p class="sr-sub">ESC is open to Grades 7 to 10 only. Click a bar to filter.</p><div class="sr-chart" data-draw="ch_enr_esc" data-source="by_dim">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
     </div>
     <div class="sr-grid">
       <div class="sr-card"><h3>How new and transferee learners inquired</h3><p class="sr-sub">Logged inquiry source in the Data Room.</p><div class="sr-chart" data-draw="ch_sources" data-source="sources_mix">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D2 Student Enrollment Records File</span></p></div>
@@ -501,6 +507,9 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
   </section>
 
   <section id="accounts" hidden>
+    <div class="sr-grid sr-wide">
+      <div class="sr-card"><h3>Which past-due accounts to call first</h3><p class="sr-sub">Each dot is one learner. Dots to the right are older; dots higher up owe more. Top right, past the 60-day line, comes first. Click a dot to show that account in the list below.</p><div class="sr-chart" data-draw="ch_pd_scatter" data-source="pd_scatter">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D5 Student Account Records File</span></p></div>
+    </div>
     <div class="sr-card">
       <h3>Account list</h3>
       <p class="sr-sub">Every learner in the current view. Names are not in the Data Room, only Student IDs.</p>
@@ -528,6 +537,9 @@ window.__RAW={"campuses": [{"campus": "Dasmari\u00f1as", "year_opened": 1987, "s
     <div class="sr-grid">
       <div class="sr-card"><h3>Payment channels against the case booklet</h3><p class="sr-sub">Share of payments by channel. Responds to the campus filter and as-of date.</p><div class="sr-chart" data-draw="ch_channel_mix" data-source="channel_mix">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D4 Payment Records File</span></p></div>
       <div class="sr-card"><h3>Payments received per month</h3><p class="sr-sub">Pesos by channel, duplicates removed.</p><div class="sr-chart" data-draw="ch_monthly" data-source="monthly">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D4 Payment Records File</span></p></div>
+    </div>
+    <div class="sr-grid sr-wide">
+      <div class="sr-card"><h3>How much is paid at a time</h3><p class="sr-sub">Number of payments in each ₱2,500 band, duplicates removed. Responds to the campus filter and as-of date. The highlighted band holds the ₱5,000 downpayment of the Monthly scheme; the bands on the right are Annual and Semestral payments made in one go.</p><div class="sr-chart" data-draw="ch_pay_hist" data-source="pay_hist">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D4 Payment Records File</span></p></div>
     </div>
     <div class="sr-grid">
       <div class="sr-card"><h3>How OFW households pay</h3><p class="sr-sub">Share of matched payments by channel, learners with an OFW parent against all others.</p><div class="sr-chart" data-draw="ch_ofw" data-source="ofw_channels">—</div><p class="sr-src"><b>Data from</b><span>ISEPS · D4 Payment Records File and D2 (OFW parent field)</span></p></div>
@@ -966,6 +978,25 @@ dash.calc('fee_status', {
   }
 });
 
+// ---------- chart-variety additions ----------
+dash.calc('pay_hist', {
+  inputs: ['payments'], title: 'Payment amounts',
+  description: 'Number of payments in each ₱2,500 band (duplicates removed), for the chosen campus and up to the as-of date, with how many were exactly ₱5,000.',
+  fn: (payments) => {
+    const p = dash.params(), asof = p.asof || '2026-09-12', step = 2500;
+    const pay = payments.filter((r) => r.date <= asof && r.flag !== 'P2' && (!p.campus || r.campus === p.campus));
+    const bins = d3.range(0, 50000, step).map((x0) => ({x0, x1: x0 + step, count: 0, exact5k: 0}));
+    pay.forEach((r) => { const a = Number(r.amount), b = bins[Math.min(bins.length - 1, Math.floor(a / step))]; b.count += 1; if (a === 5000) b.exact5k += 1; });
+    return bins.map((b) => ({...b, total: pay.length}));
+  }
+});
+dash.calc('pd_scatter', {
+  inputs: ['scope'], title: 'Past-due accounts by size and age',
+  description: 'Each enrolled learner with a past-due balance in the current view: days since the oldest unpaid installment against the amount past due.',
+  fn: (scope) => scope.filter((r) => r.status === 'Enrolled' && r.past_due > 0.5 && r.age_days != null)
+    .map((r) => ({student: r.student, campus: r.campus, grade: r.grade, scheme: r.scheme, x: r.age_days, y: r0(r.past_due), paid: r0(r.paid), due: r0(r.due)}))
+});
+
 </script>
 <script>
 // ---------- chart helpers ----------
@@ -973,7 +1004,7 @@ window.SR = (() => {
   const int = d3.format(',');
   const peso = (x) => (x < 0 ? '-' : '') + '₱' + d3.format(',.0f')(Math.abs(x));
   const pesoS = (x) => { const a = Math.abs(x); return (x < 0 ? '-' : '') + '₱' + (a >= 1e6 ? d3.format('.2f')(a / 1e6) + 'M' : a >= 1e3 ? d3.format('.0f')(a / 1e3) + 'K' : d3.format('.0f')(a)); };
-  const pct = (x) => d3.format('.1f')(x).replace(/\.0$/, '') + '%';
+  const pct = (x) => d3.format('.1f')(x).replace(/\.0$/, '') + '%'; const SRpct = pct;
   const parse = d3.utcParse('%Y-%m-%d'), dfmt = d3.utcFormat('%-d %b %Y'), dshort = d3.utcFormat('%-d %b');
   const reduce = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const C = {due: 'var(--cds-chart-muted)', bad: 'var(--cds-chart-status-critical)'};
@@ -1123,8 +1154,12 @@ window.SR = (() => {
     const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / 80)));
     svg.append('g').selectAll('text').data(xt).join('text').attr('x', (t) => x(t)).attr('y', H - 8).attr('text-anchor', 'middle').text((t) => dshort(t));
     S.forEach((s) => {
-      const ln = d3.line().x((r, i) => x(xs[i])).y((r) => y(r[s.key]));
-      svg.append('path').attr('d', ln(rows)).style('fill', 'none').style('stroke', s.color).style('stroke-width', 2.5).style('stroke-linejoin', 'round');
+      if (s.area) {
+        const ar = d3.area().x((r, i) => x(xs[i])).y0(y(0)).y1((r) => y(r[s.key])).curve(d3.curveMonotoneX);
+        svg.append('path').attr('d', ar(rows)).style('fill', s.color).style('fill-opacity', 0.22);
+      }
+      const ln = d3.line().x((r, i) => x(xs[i])).y((r) => y(r[s.key])).curve(s.area ? d3.curveMonotoneX : d3.curveLinear);
+      svg.append('path').attr('d', ln(rows)).style('fill', 'none').style('stroke', s.color).style('stroke-width', 2.5).style('stroke-linejoin', 'round').style('stroke-dasharray', s.dash ? '6 4' : null);
       const last = rows[rows.length - 1];
       svg.append('circle').attr('cx', x(xs[xs.length - 1])).attr('cy', y(last[s.key])).attr('r', 4).style('fill', s.color);
     });
@@ -1142,8 +1177,136 @@ window.SR = (() => {
       })
       .on('mouseleave', () => { tip.style.display = 'none'; cross.style('display', 'none'); dots.forEach((d) => d.style('display', 'none')); });
   }
+
+  // Pie or donut with a direct-labelled legend. opts: rows, label(r), value(r), color(r,i), fmt, donut, center:[big,small], tip(r), onClick(r), dim(r), aria
+  function pie(el, opts) {
+    const W = Math.max(260, el.clientWidth || 320), rows = opts.rows.filter((r) => opts.value(r) > 0);
+    el.replaceChildren();
+    const total = d3.sum(rows, opts.value) || 1;
+    const narrow = W < 420, D = Math.min(narrow ? W - 20 : W * 0.46, 210), R = D / 2;
+    const wrap = d3.select(el).append('div').style('display', 'flex').style('flex-direction', narrow ? 'column' : 'row').style('align-items', 'center').style('gap', '18px');
+    const svg = wrap.append('svg').attr('role', 'img').attr('aria-label', opts.aria).attr('viewBox', `0 0 ${D} ${D}`).style('width', D + 'px').style('flex', 'none');
+    const g = svg.append('g').attr('transform', `translate(${R},${R})`);
+    const arcs = d3.pie().sort(null).value(opts.value)(rows);
+    const arc = d3.arc().innerRadius(opts.donut ? R * 0.6 : 0).outerRadius(R - 2);
+    const tip = tipBox(el);
+    g.selectAll('path').data(arcs).join('path').attr('d', arc).style('fill', (d, i) => opts.color(d.data, i))
+      .style('stroke', 'var(--color-bg)').style('stroke-width', 2).style('opacity', (d) => (opts.dim && opts.dim(d.data) ? 0.35 : 1))
+      .attr('class', opts.onClick ? 'sr-hit' : '')
+      .on('mousemove', (event, d) => { const [t, lines] = opts.tip(d.data); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; })
+      .on('click', (event, d) => opts.onClick && opts.onClick(d.data));
+    // percentage labels on slices big enough to hold them
+    const lab = d3.arc().innerRadius(opts.donut ? R * 0.8 : R * 0.6).outerRadius(opts.donut ? R * 0.8 : R * 0.6);
+    g.selectAll('text.sl').data(arcs.filter((a) => a.endAngle - a.startAngle > 0.35)).join('text').attr('class', 'sl')
+      .attr('transform', (d) => `translate(${lab.centroid(d)})`).attr('text-anchor', 'middle').attr('dy', '0.35em')
+      .style('fill', '#fff').style('font-weight', 600).style('font-size', '12px').style('pointer-events', 'none').text((d) => Math.round(100 * opts.value(d.data) / total) + '%');
+    if (opts.donut && opts.center) {
+      g.append('text').attr('text-anchor', 'middle').attr('dy', '-0.1em').style('font-size', '22px').style('font-weight', 600).style('fill', 'var(--color-fg)').text(opts.center[0]);
+      g.append('text').attr('text-anchor', 'middle').attr('dy', '1.3em').style('font-size', '11px').text(opts.center[1]);
+    }
+    const ul = wrap.append('ul').attr('class', 'sr-plegend');
+    const li = ul.selectAll('li').data(rows).join('li').attr('class', opts.onClick ? 'sr-hit' : '').style('opacity', (d) => (opts.dim && opts.dim(d) ? 0.45 : 1))
+      .on('click', (event, d) => opts.onClick && opts.onClick(d));
+    li.append('i').style('background', (d, i) => opts.color(d, i));
+    li.append('span').attr('class', 'n').text(opts.label);
+    li.append('b').text((d) => opts.fmt(opts.value(d)));
+    li.append('em').text((d) => SRpct(100 * opts.value(d) / total));
+  }
+
+  // Line over categories (e.g. school years) with a value on every point. opts: rows, cat(r), value(r), color, fmt, tip(r), aria, h
+  function lineCat(el, opts) {
+    const W = Math.max(260, el.clientWidth || 320), H = opts.h || 220, rows = opts.rows;
+    el.replaceChildren();
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria).attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const lo = d3.min(rows, opts.value), hi = d3.max(rows, opts.value), pad = (hi - lo) * 0.25 || hi * 0.1;
+    const y = d3.scaleLinear().domain([Math.max(0, lo - pad), hi + pad]).nice(4);
+    const ticks = y.ticks(4);
+    const meas = svg.append('g'); const tw = d3.max(ticks, (t) => meas.append('text').text(opts.fmt(t)).node().getComputedTextLength()) || 20; meas.remove();
+    const m = {t: 24, r: 24, b: 26, l: tw + 14};
+    y.range([H - m.b, m.t]);
+    const x = d3.scalePoint().domain(rows.map(opts.cat)).range([m.l + 14, W - m.r]);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r + 10).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text(opts.fmt);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(opts.cat(r))).attr('y', H - 8).attr('text-anchor', 'middle').text(opts.cat);
+    svg.append('path').attr('d', d3.line().x((r) => x(opts.cat(r))).y((r) => y(opts.value(r)))(rows)).style('fill', 'none').style('stroke', opts.color).style('stroke-width', 2.5);
+    const tip = tipBox(el);
+    const g = svg.selectAll('g.pt').data(rows).join('g').attr('class', 'pt').attr('transform', (r) => `translate(${x(opts.cat(r))},${y(opts.value(r))})`);
+    g.append('circle').attr('r', 5).style('fill', opts.color).style('stroke', 'var(--color-bg)').style('stroke-width', 2);
+    g.append('text').attr('class', 'sr-val').attr('y', -11).attr('text-anchor', 'middle').text((r) => opts.fmt(opts.value(r)));
+    g.append('circle').attr('r', 16).style('fill', 'transparent')
+      .on('mousemove', (event, r) => { const [t, lines] = opts.tip(r); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  // Histogram: contiguous bins on a numeric axis. opts: bins[{x0,x1,count}], fmtX, highlight(b), note, tip(b), aria, h
+  function hist(el, opts) {
+    const W = Math.max(260, el.clientWidth || 320), H = opts.h || 250, bins = opts.bins;
+    el.replaceChildren();
+    if (opts.legend) legend(el, opts.legend);
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria).attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const y = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.count) || 1]).nice(4);
+    const ticks = y.ticks(4);
+    const m = {t: 22, r: 10, b: 40, l: 40};
+    y.range([H - m.b, m.t]);
+    const x = d3.scaleLinear().domain([bins[0].x0, bins[bins.length - 1].x1]).range([m.l, W - m.r]);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 8).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text(int);
+    const xt = x.ticks(Math.max(3, Math.min(10, Math.floor((W - m.l - m.r) / 70))));
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text(opts.fmtX);
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(opts.xTitle || '');
+    svg.append('text').attr('x', 2).attr('y', 10).text(opts.yTitle || '');
+    const tip = tipBox(el);
+    const g = svg.selectAll('g.bin').data(bins).join('g').attr('class', 'bin');
+    g.append('rect').attr('x', (b) => x(b.x0) + 1).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0) - 2)).attr('y', (b) => y(b.count)).attr('height', (b) => y(0) - y(b.count))
+      .style('fill', (b) => (opts.highlight && opts.highlight(b) ? col(1) : col(0)));
+    g.filter((b) => b.count > 0).append('text').attr('class', 'sr-val').attr('x', (b) => (x(b.x0) + x(b.x1)) / 2).attr('y', (b) => y(b.count) - 4).attr('text-anchor', 'middle')
+      .style('font-size', '10.5px').text((b) => ((x(b.x1) - x(b.x0)) > 22 || (opts.highlight && opts.highlight(b)) ? b.count : ''));
+    g.append('rect').attr('x', (b) => x(b.x0)).attr('width', (b) => x(b.x1) - x(b.x0)).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('mousemove', (event, b) => { const [t, lines] = opts.tip(b); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; });
+  }
+
+  // Scatterplot. opts: points[{x,y,cat,...}], cats[{name,color}], fmtX, fmtY, xTitle, yTitle, refX:{value,label}, tip(p), onClick(p), selected(p), aria, h
+  function scatter(el, opts) {
+    const W = Math.max(260, el.clientWidth || 320), H = opts.h || 300, P = opts.points;
+    el.replaceChildren(); legend(el, opts.cats);
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.aria).attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const yS = d3.scaleLinear().domain([0, d3.max(P, (p) => p.y) || 1]).nice(4); const yt = yS.ticks(4);
+    const meas = svg.append('g'); const tw = d3.max(yt, (t) => meas.append('text').text(opts.fmtY(t)).node().getComputedTextLength()) || 20; meas.remove();
+    const m = {t: 14, r: 16, b: 42, l: tw + 14};
+    const x = d3.scaleLinear().domain([0, Math.max(opts.refX ? opts.refX.value * 1.3 : 0, d3.max(P, (p) => p.x) || 1)]).nice(5).range([m.l, W - m.r]);
+    const y = yS.range([H - m.b, m.t]);
+    svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 8).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text(opts.fmtY);
+    const xt = x.ticks(Math.max(3, Math.floor((W - m.l - m.r) / 70)));
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text(opts.fmtX);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text(opts.xTitle);
+    if (opts.refX) {
+      const rx = x(opts.refX.value);
+      svg.append('line').attr('x1', rx).attr('x2', rx).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 4');
+      svg.append('text').attr('x', rx + 6).attr('y', m.t + 10).text(opts.refX.label);
+    }
+    // label stacks of many accounts on the same day so overlap is not hidden
+    d3.rollups(P, (v) => v.length, (p) => p.x).filter(([, k]) => k >= 5).forEach(([dx, k]) => {
+      const top = d3.max(P.filter((p) => p.x === dx), (p) => p.y);
+      svg.append('text').attr('class', 'sr-val').attr('x', x(dx)).attr('y', y(top) - 12).attr('text-anchor', 'middle').style('font-size', '11px').text(k + ' accounts on day ' + dx);
+    });
+    const tip = tipBox(el);
+    const sel = opts.selected || (() => false), anySel = P.some(sel);
+    const jit = (p, i) => { const k = P.filter((q) => q.x === p.x); if (k.length < 3) return 0; const j = k.indexOf(p); return ((j % 7) - 3) * 1.6; };
+    svg.append('g').selectAll('circle').data(P.slice().sort((a, b) => b.y - a.y)).join('circle')
+      .attr('cx', (p) => x(p.x) + jit(p)).attr('cy', (p) => y(p.y)).attr('r', (p) => (sel(p) ? 8 : 5))
+      .style('fill', (p) => (opts.cats.find((c) => c.name === p.cat) || {color: col(0)}).color).style('fill-opacity', (p) => (anySel && !sel(p) ? 0.25 : 0.7))
+      .style('stroke', (p) => (sel(p) ? 'var(--color-fg)' : 'var(--color-bg)')).style('stroke-width', (p) => (sel(p) ? 2 : 1.5))
+      .attr('class', opts.onClick ? 'sr-hit' : '')
+      .on('mousemove', (event, p) => { const [t, lines] = opts.tip(p); showTip(el, tip, event, t, lines); })
+      .on('mouseleave', () => { tip.style.display = 'none'; })
+      .on('click', (event, p) => opts.onClick && opts.onClick(p));
+  }
   const toggle = (name, key) => { const cur = dash.params()[name]; dash.setParams({[name]: cur === key ? null : key}); };
-  return {int, peso, pesoS, pct, parse, dfmt, dshort, C, col, rows, placeholder, hbars, stackH, columns, line, toggle};
+  return {int, peso, pesoS, pct, parse, dfmt, dshort, C, col, rows, placeholder, hbars, stackH, columns, line, pie, lineCat, hist, scatter, toggle};
 })();
 
 </script>
@@ -1206,9 +1369,6 @@ function enrolBars(name, dim, param, aria) {
 }
 enrolBars('ch_enr_campus', 'campus', 'campus', 'Enrolled learners per campus');
 enrolBars('ch_enr_gg', 'grade_group', 'grade_group', 'Enrolled learners per grade group');
-enrolBars('ch_enr_grade', 'grade', null, 'Enrolled learners per grade level');
-enrolBars('ch_enr_type', 'type', 'type', 'Enrolled learners by student type');
-enrolBars('ch_enr_scheme', 'scheme', 'scheme', 'Enrolled learners by payment scheme');
 enrolBars('ch_enr_esc', 'esc', 'esc', 'Enrolled learners by ESC status');
 
 function moneyBars(name, dim, param, aria) {
@@ -1221,6 +1381,44 @@ function moneyBars(name, dim, param, aria) {
 moneyBars('ch_campus_money', 'campus', 'campus', 'Due to date, collected and past due by campus');
 moneyBars('ch_scheme_money', 'scheme', 'scheme', 'Due to date, collected and past due by payment scheme');
 moneyBars('ch_gg_money', 'grade_group', 'grade_group', 'Due to date, collected and past due by grade group');
+
+const TYPE_COL = {'Continuing': 0, 'New': 1, 'Transferee': 2};
+const SCHEME_COL = {'Annual': 0, 'Semestral': 1, 'Quarterly': 2, 'Monthly': 3};
+const schemeColor = (k) => (k in SCHEME_COL ? SR.col(SCHEME_COL[k]) : 'var(--cds-chart-muted)');
+dash.draw('ch_enr_type', (el) => {
+  const rows = SR.rows('by_dim'); if (!rows) { SR.placeholder(el, 'by_dim'); return; }
+  SR.pie(el, {rows: dimRows('type'), label: (r) => r.label, value: (r) => r.enrolled, color: (r) => SR.col(TYPE_COL[r.key] ?? 3), fmt: SR.int,
+    tip: enrolledTip, aria: 'Enrolled learners by student type (pie chart)', dim: selDim('type', 'type'), onClick: (r) => SR.toggle('type', r.key)});
+});
+dash.draw('ch_enr_scheme', (el) => {
+  const rows = SR.rows('by_dim'); if (!rows) { SR.placeholder(el, 'by_dim'); return; }
+  const v = dimRows('scheme');
+  SR.pie(el, {rows: v, donut: true, center: [SR.int(d3.sum(v, (r) => r.enrolled)), 'learners'], label: (r) => r.label, value: (r) => r.enrolled, color: (r) => schemeColor(r.key), fmt: SR.int,
+    tip: enrolledTip, aria: 'Enrolled learners by payment scheme (donut chart)', dim: selDim('scheme', 'scheme'), onClick: (r) => SR.toggle('scheme', r.key)});
+});
+dash.draw('ch_enr_grade', (el) => {
+  const rows = SR.rows('by_dim'); if (!rows) { SR.placeholder(el, 'by_dim'); return; }
+  const order = (l) => (/kinder/i.test(l) ? 0 : parseInt(String(l).replace(/\D/g, ''), 10) || 99);
+  const v = dimRows('grade').slice().sort((a, b) => order(a.label) - order(b.label));
+  SR.columns(el, {rows: v, cat: (r) => r.label.replace('Grade ', 'G').replace('Kindergarten', 'K').replace('Kinder', 'K'), aria: 'Enrolled learners per grade level (vertical bars)', fmt: SR.int, h: 240,
+    series: [{name: 'Enrolled learners', value: (r) => r.enrolled, color: SR.col(0)}], tip: enrolledTip});
+});
+dash.draw('ch_pay_hist', (el) => {
+  const bins = SR.rows('pay_hist'); if (!bins) { SR.placeholder(el, 'pay_hist'); return; }
+  SR.hist(el, {bins, aria: 'Histogram of payment amounts in ₱2,500 bands', fmtX: SR.pesoS, xTitle: 'Amount of one payment', yTitle: 'Payments',
+    highlight: (b) => b.x0 === 5000, legend: [{name: 'Payments in the band', color: SR.col(0)}, {name: 'Band with the ₱5,000 downpayment', color: SR.col(1)}],
+    tip: (b) => [SR.peso(b.x0) + ' to ' + SR.peso(b.x1 - 1), [b.count + ' payments (' + SR.pct(b.total ? 100 * b.count / b.total : 0) + ')'].concat(b.exact5k ? [b.exact5k + ' of them exactly ₱5,000'] : [])]});
+});
+dash.draw('ch_pd_scatter', (el) => {
+  const pts = SR.rows('pd_scatter'); if (!pts) { SR.placeholder(el, 'pd_scatter'); return; }
+  if (!pts.length) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'sr-muted'; p.textContent = 'No past-due accounts in this view.'; el.append(p); return; }
+  const cats = ['Annual', 'Semestral', 'Quarterly', 'Monthly'].filter((k) => pts.some((p) => p.scheme === k)).map((k) => ({name: k, color: schemeColor(k)}));
+  const q = dash.params().acct_q;
+  SR.scatter(el, {points: pts.map((p) => ({...p, cat: p.scheme})), cats, fmtX: (x) => x + 'd', fmtY: SR.pesoS, xTitle: 'Days since the oldest unpaid installment', h: 300,
+    refX: {value: 60, label: 'Over 60 days'}, aria: 'Scatterplot of past-due accounts: days late against amount past due',
+    selected: (p) => !!q && p.student === q, onClick: (p) => dash.setParams({acct_q: dash.params().acct_q === p.student ? null : p.student}),
+    tip: (p) => [p.student, [p.campus + ' · ' + p.grade + ' · ' + p.scheme, 'Past due: ' + SR.peso(p.y), p.x + ' days since the oldest unpaid installment', 'Click to show this account in the list']]});
+});
 dash.draw('ch_rate', (el) => {
   const rows = SR.rows('by_dim'); if (!rows) { SR.placeholder(el, 'by_dim'); return; }
   SR.hbars(el, {rows: dimRows('campus'), label: (r) => r.label, aria: 'Collection rate by campus', fmt: SR.pct, max: 100, tip: enrolledTip, dim: selDim('campus', 'campus'),
@@ -1234,11 +1432,11 @@ dash.draw('ch_aging', (el) => {
 dash.draw('ch_trend', (el) => {
   const rows = SR.rows('trend'); if (!rows || !rows.length) { SR.placeholder(el, 'trend'); return; }
   SR.line(el, {rows, aria: 'Cumulative due and collected by week', fmt: (x, full) => (full ? SR.peso(x) : SR.pesoS(x)),
-    series: [{name: 'Due to date', key: 'due', color: SR.C.due}, {name: 'Collected', key: 'collected', color: SR.col(0)}]});
+    series: [{name: 'Collection target (due to date)', key: 'due', color: 'var(--color-fg-muted)', dash: true}, {name: 'Collected', key: 'collected', color: SR.col(0), area: true}]});
 });
 dash.draw('ch_enr_trend', (el) => {
   const rows = SR.rows('trend'); if (!rows || !rows.length) { SR.placeholder(el, 'trend'); return; }
-  SR.line(el, {rows, aria: 'Cumulative enrolled learners by week', fmt: (x) => SR.int(x), series: [{name: 'Enrolled learners', key: 'enrolled', color: SR.col(0)}]});
+  SR.line(el, {rows, aria: 'Cumulative enrolled learners by week', fmt: (x) => SR.int(x), series: [{name: 'Enrolled learners', key: 'enrolled', color: SR.col(0), area: true}]});
 });
 dash.draw('ch_sources', (el) => {
   const rows = SR.rows('sources_mix'); if (!rows) { SR.placeholder(el, 'sources_mix'); return; }
@@ -1330,14 +1528,12 @@ dash.draw('tbl_problems', (el) => {
 // ---------- audit additions ----------
 dash.draw('ch_enroll_trend', (el) => {
   const rows = SR.rows('enroll_trend'); if (!rows) { SR.placeholder(el, 'enroll_trend'); return; }
-  SR.columns(el, {rows, h: 200, cat: (r) => r.year, aria: 'Total students, SY 2022-23 to 2026-27', fmt: SR.int,
-    series: [{name: 'All four campuses', value: (r) => r.total, color: SR.col(0)}],
+  SR.lineCat(el, {rows, cat: (r) => r.year, value: (r) => r.total, color: SR.col(0), fmt: SR.int, h: 210, aria: 'Line chart of total students, SY 2022-23 to 2026-27',
     tip: (r) => ['SY ' + r.year, [SR.int(r.total) + ' students' + (r.change != null ? ' (' + (r.change >= 0 ? '+' : '') + SR.int(r.change) + ' on the year before)' : '')]]});
 });
 dash.draw('ch_imus_trend', (el) => {
   const rows = SR.rows('enroll_trend'); if (!rows) { SR.placeholder(el, 'enroll_trend'); return; }
-  SR.columns(el, {rows, h: 200, cat: (r) => r.year, aria: 'Imus students, SY 2022-23 to 2026-27', fmt: SR.int,
-    series: [{name: 'Imus', value: (r) => r.imus, color: SR.col(1)}],
+  SR.lineCat(el, {rows, cat: (r) => r.year, value: (r) => r.imus, color: SR.col(3), fmt: SR.int, h: 190, aria: 'Line chart of Imus students, SY 2022-23 to 2026-27',
     tip: (r) => ['SY ' + r.year, ['Imus: ' + SR.int(r.imus) + (r.imus_change != null ? ' (' + SR.int(r.imus_change) + ' on the year before)' : '')]]});
 });
 dash.draw('ch_wd_reasons', (el) => {
