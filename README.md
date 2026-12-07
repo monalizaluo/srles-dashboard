@@ -1,15 +1,13 @@
-# SRLES Enrollment and Collections Dashboard
+# SRLES Board Dashboard
 
-Interactive BI dashboard for the SISBUSI Group 8 Strategic IS Plan (SRLES case).
-Built from the cleaned Data Room (500 learners, 669 payments) and the Final Case Booklet.
+Interactive BI dashboard for the Strategic IS Plan of Santo Rosario Learning Educational System (SISBUSI Group 8).
 
-- `index.html` is the whole dashboard (data included). `d3.min.js` is the chart library.
-- Open `index.html` in a browser, or serve this folder with GitHub Pages.
+**Live page:** https://monalizaluo.github.io/srles-dashboard/
 
-## Publish with GitHub Pages
-1. Create a new public repository on GitHub (for example `srles-dashboard`).
-2. Upload `index.html`, `d3.min.js`, `.nojekyll` and `README.md` to the repository root.
-3. Settings > Pages > Build and deployment > Deploy from a branch > `main` / `/ (root)` > Save.
-4. After about a minute the site is at `https://<your-username>.github.io/srles-dashboard/`.
+- **Pages:** Overview, Enrollment, Collections, Accounts, Payments, Data quality, Data sources
+- **Viewing as:** Board of Trustees, VP for Strategy, Finance Director, Registrar, Campus Director, IT Head
+- **Data sources:** every chart names the ISEPS, IFMS or ARPCS data store it reads. The Data sources page shows the full path from the transaction files to the dashboard.
+- **Prototype data:** the cleaned Data Room (500 learners, 669 payments, 2 Jun to 12 Sep 2026) stands in for ISEPS D2, D4 and D5.
+- `logo/` holds the sample school logo (SVG and PNG).
 
-Figures describe a sample of about 9% of learners; past-due amounts are derived from the Appendix B3 payment-scheme rules.
+To publish: Settings → Pages → Deploy from a branch → `main` → `/(root)`.
